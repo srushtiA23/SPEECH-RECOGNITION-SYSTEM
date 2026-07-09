@@ -1,0 +1,33 @@
+#include <SoftwareSerial.h>
+
+SoftwareSerial voice(2,3);   // RX, TX
+
+const int relay = 7;
+
+void setup() {
+  pinMode(relay, OUTPUT);
+  digitalWrite(relay, LOW);
+
+  Serial.begin(9600);
+  voice.begin(9600);
+}
+
+void loop() {
+
+  if (voice.available()) {
+
+    char cmd = voice.read();
+
+    if (cmd == 'A') {
+      digitalWrite(relay, HIGH);
+      Serial.println("Light ON");
+    }
+
+    if (cmd == 'B') {
+      digitalWrite(relay, LOW);
+      Serial.println("Light OFF");
+    }
+
+  }
+
+}
